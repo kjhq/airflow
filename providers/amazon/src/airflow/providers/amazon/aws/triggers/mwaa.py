@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING
 
 from airflow.providers.amazon.aws.hooks.mwaa import MwaaHook
 from airflow.providers.amazon.aws.triggers.base import AwsBaseWaiterTrigger
-from airflow.utils.state import DagRunState, State, TaskInstanceState
+from airflow.providers.common.compat.sdk import DagRunState, TaskInstanceState
 
 if TYPE_CHECKING:
     from airflow.providers.amazon.aws.hooks.base_aws import AwsGenericHook
@@ -140,10 +140,14 @@ class MwaaTaskCompletedTrigger(AwsBaseWaiterTrigger):
         **kwargs,
     ) -> None:
         self.success_states = (
-            set(success_states) if success_states else {state.value for state in State.success_states}
+            set(success_states)
+            if success_states
+            else {TaskInstanceState.SUCCESS.value, TaskInstanceState.SKIPPED.value}
         )
         self.failure_states = (
-            set(failure_states) if failure_states else {state.value for state in State.failed_states}
+            set(success_states)
+            if success_states
+            else {TaskInstanceState.FAILED.value, TaskInstanceState.UPSTREAM_FAILED.value}
         )
 
         if len(self.success_states & self.failure_states):

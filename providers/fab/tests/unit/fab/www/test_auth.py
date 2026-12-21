@@ -23,7 +23,7 @@ import pytest
 
 import airflow.providers.fab.www.auth as auth
 from airflow.api_fastapi.auth.managers.models.resource_details import DagAccessEntity
-from airflow.models import Connection, Pool, Variable
+from airflow.models import Connection, Pool, Variable  # noqa: TID251
 from airflow.providers.fab.www import app as application
 
 from tests_common.test_utils.config import conf_vars

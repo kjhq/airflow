@@ -26,6 +26,7 @@ import pendulum
 import pytest
 
 from airflow.models import DagBag, TaskInstance
+from airflow.providers.common.compat.sdk import DagRunState, TaskInstanceState
 from airflow.providers.standard.operators.empty import EmptyOperator
 from airflow.providers.standard.utils.sensor_helper import (
     _count_runs_by_task_states,
@@ -36,7 +37,6 @@ from airflow.providers.standard.utils.sensor_helper import (
     _task_id_of_state_key,
     _unambiguous_task_id_groups,
 )
-from airflow.utils.state import DagRunState, TaskInstanceState
 from airflow.utils.types import DagRunType
 
 from tests_common.test_utils import db

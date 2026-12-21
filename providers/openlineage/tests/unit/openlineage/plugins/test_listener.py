@@ -41,6 +41,8 @@ from airflow.providers.common.compat.sdk import (
     AirflowTaskTimeout,
     BaseOperator,
     BaseSensorOperator,
+    DagRunState,
+    TaskInstanceState,
     timezone,
 )
 from airflow.providers.openlineage.extractors.base import OperatorLineage
@@ -50,7 +52,6 @@ from airflow.providers.openlineage.plugins.macros import lineage_run_id
 from airflow.providers.openlineage.utils.emission_policy import EmissionPolicy
 from airflow.providers.openlineage.utils.selective_enable import disable_lineage, enable_lineage
 from airflow.utils import types
-from airflow.utils.state import DagRunState, State
 
 from tests_common.test_utils.compat import EmptyOperator, PythonOperator
 from tests_common.test_utils.config import conf_vars
@@ -494,7 +495,7 @@ class TestOpenLineageListenerAirflow2:
         task_instance.run_id = "dag_run_run_id"
         task_instance.task_id = "task_id"
         task_instance.try_number = 1
-        task_instance.state = State.RUNNING
+        task_instance.state = TaskInstanceState.RUNNING
         task_instance.start_date = timezone.datetime(2023, 1, 1, 13, 1, 1)
         task_instance.end_date = timezone.datetime(2023, 1, 3, 13, 1, 1)
         task_instance.logical_date = timezone.datetime(2020, 1, 1, 1, 1, 1)

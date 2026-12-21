@@ -39,7 +39,14 @@ from airflow import DAG
 from airflow.models.dagrun import DagRun
 from airflow.models.taskinstance import TaskInstance, TaskInstanceState
 from airflow.providers.common.compat.assets import Asset, AssetAlias
-from airflow.providers.common.compat.sdk import BaseOperator, TaskGroup, task, task_group, timezone
+from airflow.providers.common.compat.sdk import (
+    BaseOperator,
+    DagRunState,
+    TaskGroup,
+    task,
+    task_group,
+    timezone,
+)
 from airflow.providers.openlineage.conf import namespace
 from airflow.providers.openlineage.plugins.facets import AirflowDagRunFacet, AirflowJobFacet
 from airflow.providers.openlineage.utils.utils import (
@@ -98,7 +105,6 @@ from airflow.timetables.events import EventsTimetable
 from airflow.timetables.trigger import CronTriggerTimetable
 from airflow.utils.edgemodifier import Label
 from airflow.utils.session import create_session
-from airflow.utils.state import DagRunState
 from airflow.utils.types import DagRunType
 
 from tests_common.test_utils.asserts import assert_queries_count

@@ -25,8 +25,7 @@ from airflow.providers.amazon.aws.sensors.base_aws import AwsBaseSensor
 from airflow.providers.amazon.aws.triggers.mwaa import MwaaDagRunCompletedTrigger, MwaaTaskCompletedTrigger
 from airflow.providers.amazon.aws.utils import validate_execute_complete_event
 from airflow.providers.amazon.aws.utils.mixins import aws_template_fields
-from airflow.providers.common.compat.sdk import AirflowException, conf
-from airflow.utils.state import DagRunState, TaskInstanceState
+from airflow.providers.common.compat.sdk import AirflowException, DagRunState, TaskInstanceState, conf
 
 if TYPE_CHECKING:
     from airflow.sdk import Context
